@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-The demo runs at the local Vite address. Drag in the viewport to orbit, scroll to zoom, click a mesh or choose it in the hierarchy, then edit its material. Use **Import model** or drop files onto the viewport to add `.glb`, `.gltf` or `.obj` models; for OBJ, include its `.mtl` and any linked texture files in the same selection. glTF sidecar files such as `.bin` and textures can be selected alongside the `.gltf`. Imported meshes join the hierarchy and can be inspected like the built-in scene. In the **Material** tab, load or save portable Drawlens JSON presets for `MeshStandardMaterial` properties (base color, roughness and metalness). The **Cost view** colors meshes by triangle count. The GPU tab reports `WebGLRenderer.info` counters; these are renderer-wide counts, not GPU timings.
+The demo runs at the local Vite address. Drag in the viewport to orbit, scroll to zoom, click a mesh or choose it in the hierarchy, then edit its material. Use **Import model** or drop files onto the viewport to add `.glb`, `.gltf` or `.obj` models; for OBJ, include its `.mtl` and any linked texture files in the same selection. glTF sidecar files such as `.bin` and textures can be selected alongside the `.gltf`. Imported meshes join the hierarchy and can be inspected like the built-in scene. In the **Material** tab, load or save portable Drawlens JSON presets. You can edit colors on imported OBJ/MTL materials, adjust Phong shininess, and tune standard-material roughness and metalness. The **Cost view** colors meshes by triangle count. The GPU tab reports `WebGLRenderer.info` counters; these are renderer-wide counts, not GPU timings.
 
 ## Add the compact HUD to a Three.js page
 

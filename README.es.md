@@ -15,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Abre la dirección local de Vite. Arrastra en la vista para orbitar, usa la rueda para acercar o alejar y haz clic en una malla o selecciónala en la jerarquía. Usa **Import model** o arrastra archivos a la vista para añadir modelos `.glb`, `.gltf` u `.obj`; con OBJ, selecciona también su `.mtl` y las texturas vinculadas. Para glTF puedes incluir sus archivos auxiliares `.bin` y texturas. Las mallas importadas aparecen en la jerarquía y se pueden inspeccionar. En la pestaña **Material** puedes cargar y guardar presets JSON de Drawlens para las propiedades de `MeshStandardMaterial` (color base, rugosidad y metalizado). **Cost view** colorea los objetos según su número de triángulos. La pestaña GPU muestra contadores de `WebGLRenderer.info` para todo el renderizador; no mide tiempos de GPU.
+Abre la dirección local de Vite. Arrastra en la vista para orbitar, usa la rueda para acercar o alejar y haz clic en una malla o selecciónala en la jerarquía. Usa **Import model** o arrastra archivos a la vista para añadir modelos `.glb`, `.gltf` u `.obj`; con OBJ, selecciona también su `.mtl` y las texturas vinculadas. Para glTF puedes incluir sus archivos auxiliares `.bin` y texturas. Las mallas importadas aparecen en la jerarquía y se pueden inspeccionar. En la pestaña **Material** puedes cargar y guardar presets JSON de Drawlens. Los materiales OBJ/MTL importados permiten editar el color y el brillo Phong; los materiales estándar también exponen rugosidad y metalizado. **Cost view** colorea los objetos según su número de triángulos. La pestaña GPU muestra contadores de `WebGLRenderer.info` para todo el renderizador; no mide tiempos de GPU.
 
 ## Añadir el HUD a una página Three.js
 

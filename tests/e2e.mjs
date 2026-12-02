@@ -64,6 +64,10 @@ try {
   ]);
   await page.getByRole('button', { name: /UploadedMesh/ }).waitFor({ state: 'visible' });
   assert.ok(Number((await page.locator('#triangles').textContent()).replaceAll(',', '')) > 0, 'imported OBJ geometry should be rendered');
+  assert.equal(await page.locator('#shininess').inputValue(), '40', 'OBJ/MTL material parameters should be editable');
+  await page.locator('#material-file').setInputFiles({ name: 'phong.drawlens-material.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ color: '#cc22aa', shininess: 18 })) });
+  await page.waitForFunction(() => document.querySelector('#color-input')?.value.toLowerCase() === '#cc22aa');
+  assert.equal(await page.locator('#shininess').inputValue(), '18', 'material preset should update imported MTL shininess');
   const positions = Buffer.alloc(36); [0,0,0, 1,0,0, 0,1,0].forEach((value, index) => positions.writeFloatLE(value, index * 4));
   const indices = Buffer.from([0,0, 1,0, 2,0]);
   const gltfBytes = Buffer.concat([positions, indices]);
