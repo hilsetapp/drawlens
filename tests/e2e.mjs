@@ -16,8 +16,10 @@ try {
   assert.ok(ready, 'Vite dev server should start');
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--enable-webgl', '--ignore-gpu-blocklist'] });
   const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, permissions: ['clipboard-read', 'clipboard-write'] });
-  const page = await context.newPage(); const errors = [];
+  const page = await context.newPage(); const errors = []; const consoleErrors = []; const failedRequests = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') consoleErrors.push(message.text()); });
+  page.on('requestfailed', request => failedRequests.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`));
 
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => Number(document.querySelector('#draw-calls')?.textContent) > 0);
@@ -59,8 +61,12 @@ try {
   assert.equal(await page.locator('.inspector-panel').isVisible(), true, 'H should reopen the inspector');
 
   await page.goto(`${base}/examples/host.html`, { waitUntil: 'networkidle' });
-  await page.waitForSelector('[data-drawlens-host]');
+  await page.waitForSelector('[data-drawlens-host]', { state: 'attached', timeout: 8000 }).catch(async () => {
+    const title = await page.title(); const body = await page.locator('body').innerText().catch(() => '');
+    throw new Error(`Embed did not mount. title=${title}; body=${body}; pageErrors=${errors.join(' | ')}; consoleErrors=${consoleErrors.join(' | ')}; failedRequests=${failedRequests.join(' | ')}`);
+  });
   assert.equal(await page.evaluate(() => typeof window.Drawlens?.attach), 'function', 'standalone IIFE should export Drawlens.attach');
+  assert.ok(await page.locator('[data-drawlens-host]').isVisible(), 'compact HUD host should be visible');
   assert.deepEqual(errors, [], 'demo and embed should not throw page errors');
   console.log('Drawlens browser checks passed.');
 } finally {
