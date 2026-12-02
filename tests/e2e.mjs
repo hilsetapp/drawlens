@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -46,6 +47,29 @@ try {
   assert.equal(await page.locator('#selection-status').textContent(), 'Core', 'canvas clicks should pick a mesh');
   await page.locator('#tree').getByRole('button', { name: /Orbit/ }).click();
   assert.equal(await page.locator('#selection-status').textContent(), 'Orbit');
+  assert.equal(await page.locator('.repo-link').getAttribute('href'), 'https://github.com/hilsetapp/drawlens');
+  await page.locator('.tab[data-tab="material"]').click();
+  await page.locator('#material-file').setInputFiles({ name: 'custom.drawlens-material.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ format: 'drawlens-material', name: 'CI preset', color: '#12abef', roughness: 0.37, metalness: 0.81 })) });
+  await page.waitForFunction(() => document.querySelector('#color-input')?.value.toLowerCase() === '#12abef');
+  assert.equal(await page.locator('#roughness').inputValue(), '0.37');
+  const presetDownloadPromise = page.waitForEvent('download');
+  await page.locator('#save-material').click();
+  const presetDownload = await presetDownloadPromise;
+  const savedPreset = JSON.parse(await readFile(await presetDownload.path(), 'utf8'));
+  assert.equal(savedPreset.color, '#12abef');
+  assert.equal(savedPreset.roughness, 0.37);
+  await page.locator('#model-files').setInputFiles([
+    { name: 'ci-upload.obj', mimeType: 'text/plain', buffer: Buffer.from('mtllib ci-upload.mtl\no UploadedMesh\nv 0 0 0\nv 1 0 0\nv 0 1 0\nusemtl ImportedBlue\nf 1 2 3\n') },
+    { name: 'ci-upload.mtl', mimeType: 'text/plain', buffer: Buffer.from('newmtl ImportedBlue\nKd 0.2 0.4 0.8\nNs 40\n') }
+  ]);
+  await page.getByRole('button', { name: /UploadedMesh/ }).waitFor({ state: 'visible' });
+  assert.ok(Number((await page.locator('#triangles').textContent()).replaceAll(',', '')) > 0, 'imported OBJ geometry should be rendered');
+  const positions = Buffer.alloc(36); [0,0,0, 1,0,0, 0,1,0].forEach((value, index) => positions.writeFloatLE(value, index * 4));
+  const indices = Buffer.from([0,0, 1,0, 2,0]);
+  const gltfBytes = Buffer.concat([positions, indices]);
+  const gltf = { asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [0] }], nodes: [{ name: 'GltfTestMesh', mesh: 0 }], meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1 }] }], buffers: [{ uri: `data:application/octet-stream;base64,${gltfBytes.toString('base64')}`, byteLength: gltfBytes.length }], bufferViews: [{ buffer: 0, byteOffset: 0, byteLength: 36, target: 34962 }, { buffer: 0, byteOffset: 36, byteLength: 6, target: 34963 }], accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0,0,0], max: [1,1,0] }, { bufferView: 1, componentType: 5123, count: 3, type: 'SCALAR' }] };
+  await page.locator('#model-files').setInputFiles({ name: 'ci-gltf.gltf', mimeType: 'model/gltf+json', buffer: Buffer.from(JSON.stringify(gltf)) });
+  await page.getByRole('button', { name: /GltfTestMesh/ }).waitFor({ state: 'visible' });
 
   for (const width of [320, 360, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });

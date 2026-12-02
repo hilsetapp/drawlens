@@ -2,6 +2,8 @@
 
 一个运行在当前页面中的轻量 Three.js 场景检查器。演示包含交互场景、对象选择、标准材质编辑、着色器 uniform 控件以及渲染器计数。
 
+**[打开在线演示](https://hilsetapp.github.io/drawlens/) · [GitHub 仓库](https://github.com/hilsetapp/drawlens)**
+
 ![Drawlens 场景检查器](assets/drawlens-desktop.png)
 
 **[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)**
@@ -13,7 +15,7 @@ npm install
 npm run dev
 ```
 
-打开 Vite 提供的本地地址。拖动视口可旋转场景，滚轮可缩放；点击网格或在层级列表中选择对象，然后编辑材质。**Cost view** 按三角形数量给网格着色。GPU 标签显示 `WebGLRenderer.info` 的渲染器级计数，并非 GPU 耗时。
+打开 Vite 提供的本地地址。拖动视口可旋转场景，滚轮可缩放；点击网格或在层级列表中选择对象，然后编辑材质。点击 **Import model** 或将文件拖入视口，即可添加 `.glb`、`.gltf` 或 `.obj` 模型；OBJ 需同时选择 `.mtl` 和相关纹理，glTF 可同时选择 `.bin` 等依赖文件。导入的网格会显示在层级列表中并可检查。在 **Material** 标签中，可载入或保存 Drawlens JSON 材质预设，设置 `MeshStandardMaterial` 的基础颜色、粗糙度和金属度。**Cost view** 按三角形数量给网格着色。GPU 标签显示 `WebGLRenderer.info` 的渲染器级计数，并非 GPU 耗时。
 
 ## 将 HUD 添加到 Three.js 页面
 

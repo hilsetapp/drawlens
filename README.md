@@ -2,6 +2,8 @@
 
 A small Three.js scene inspector that stays on the page you're working on. The demo has a live scene, a selectable object list, editable standard-material properties, shader uniform controls, and renderer counters.
 
+**[Open the live demo](https://hilsetapp.github.io/drawlens/) · [GitHub repository](https://github.com/hilsetapp/drawlens)**
+
 ![Drawlens scene inspector](assets/drawlens-desktop.png)
 
 **[Русский](README.ru.md) · [Español](README.es.md) · [简体中文](README.zh-CN.md)**
@@ -13,7 +15,7 @@ npm install
 npm run dev
 ```
 
-The demo runs at the local Vite address. Drag in the viewport to orbit, scroll to zoom, click a mesh or choose it in the hierarchy, then edit its material. The **Cost view** colors meshes by triangle count. The GPU tab reports `WebGLRenderer.info` counters; these are renderer-wide counts, not GPU timings.
+The demo runs at the local Vite address. Drag in the viewport to orbit, scroll to zoom, click a mesh or choose it in the hierarchy, then edit its material. Use **Import model** or drop files onto the viewport to add `.glb`, `.gltf` or `.obj` models; for OBJ, include its `.mtl` and any linked texture files in the same selection. glTF sidecar files such as `.bin` and textures can be selected alongside the `.gltf`. Imported meshes join the hierarchy and can be inspected like the built-in scene. In the **Material** tab, load or save portable Drawlens JSON presets for `MeshStandardMaterial` properties (base color, roughness and metalness). The **Cost view** colors meshes by triangle count. The GPU tab reports `WebGLRenderer.info` counters; these are renderer-wide counts, not GPU timings.
 
 ## Add the compact HUD to a Three.js page
 
