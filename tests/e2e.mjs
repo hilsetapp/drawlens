@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:4179';
 const viteCli = resolve('node_modules/vite/bin/vite.js');
-const server = spawn(process.execPath, [viteCli, '--host', '127.0.0.1', '--port', '4179', '--strictPort'], { stdio: 'ignore' });
+const server = spawn(process.execPath, [viteCli, '--host', '127.0.0.1', '--port', '4179', '--strictPort', '--base', '/'], { stdio: 'ignore' });
 let browser;
 try {
   let ready = false;
