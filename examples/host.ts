@@ -1,0 +1,11 @@
+import * as THREE from 'three';
+const canvas=document.querySelector<HTMLCanvasElement>('#view')!;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.setClearColor('#11161c');
+const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,50);camera.position.set(3.5,2.4,5);camera.lookAt(0,0,0);
+scene.add(new THREE.HemisphereLight('#dbe8ff','#20202d',2));const light=new THREE.DirectionalLight('#ffffff',3);light.position.set(4,5,5);scene.add(light);
+const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(.9,.24,140,20),new THREE.MeshStandardMaterial({color:'#9886ff',roughness:.25,metalness:.7}));knot.name='Knot';scene.add(knot);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.5,40,28),new THREE.MeshStandardMaterial({color:'#67d7bb',roughness:.2,metalness:.25}));ball.position.set(-1.7,0,0);ball.name='Ball';scene.add(ball);
+const shaderMat=new THREE.ShaderMaterial({uniforms:{uTint:{value:new THREE.Color('#ffb86b')},uStrength:{value:1}},vertexShader:`varying vec3 vNormal;void main(){vNormal=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,fragmentShader:`uniform vec3 uTint;uniform float uStrength;varying vec3 vNormal;void main(){float light=.72+.28*max(dot(normalize(vNormal),normalize(vec3(.4,.8,.6))),0.0);gl_FragColor=vec4(uTint*light*uStrength,1.0);}`});const shaderOrb=new THREE.Mesh(new THREE.IcosahedronGeometry(.58,3),shaderMat);shaderOrb.position.set(1.7,0,0);shaderOrb.name='Shader orb';scene.add(shaderOrb);
+window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();});
+const clock=new THREE.Clock();function frame(){requestAnimationFrame(frame);knot.rotation.y=clock.getElapsedTime()*.2;renderer.render(scene,camera);}frame();
+const api=(window as any).Drawlens;if(api?.attach)api.attach({renderer,scene,camera});else console.error('Drawlens script did not load. Run npm run build first.');
