@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { resolve } from 'node:path';
 import { chromium } from 'playwright';
 
 const base = 'http://127.0.0.1:4179';
-const server = spawn('npm', ['run', 'dev', '--', '--host', '127.0.0.1', '--port', '4179', '--strictPort'], { stdio: 'ignore' });
+const viteCli = resolve('node_modules/vite/bin/vite.js');
+const server = spawn(process.execPath, [viteCli, '--host', '127.0.0.1', '--port', '4179', '--strictPort'], { stdio: 'ignore' });
 let browser;
 try {
   let ready = false;
